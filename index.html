@@ -1,268 +1,624 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
+<html lang="zh-CN"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <meta name="robots" content="noindex, nofollow">
-    <title>安全工具箱 · 私有访问</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background: #eef2f5; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; padding: 2rem 1rem; color: #1e2f3a; }
-        .app-wrapper { max-width: 1200px; margin: 0 auto; background: #ffffff; border-radius: 1.75rem; box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1); overflow: hidden; }
-        .header { padding: 1.2rem 2rem; border-bottom: 1px solid #eef2f8; }
-        .logo-area { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; }
-        .title { font-size: 1.7rem; font-weight: 700; background: linear-gradient(135deg, #1f5e7e, #2c7da0); background-clip: text; -webkit-background-clip: text; color: transparent; }
-        .sub { font-size: 0.8rem; color: #5f7f9a; background: #eff3f8; padding: 0.2rem 0.8rem; border-radius: 30px; }
-        .tabs-nav { display: flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.5rem 2rem 0 2rem; background: #fefefe; border-bottom: 1px solid #e9edf2; }
-        .tab-btn { background: transparent; border: none; padding: 0.65rem 1.3rem; font-size: 0.9rem; font-weight: 500; border-radius: 2rem 2rem 0 0; color: #4a627a; cursor: pointer; transition: all 0.2s; }
-        .tab-btn:hover { background: #eef2f9; color: #1f4e6e; }
-        .tab-btn.active { background: #ffffff; color: #1f6e93; border-bottom: 2px solid #1f6e93; font-weight: 600; }
-        .panel { display: none; padding: 2rem; animation: fade 0.2s ease; }
-        .panel.active-panel { display: block; }
-        @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-        .generator-card { background: #fafcff; border-radius: 1.25rem; padding: 1.5rem; margin-bottom: 1.8rem; border: 1px solid #e6edf4; }
-        .card-title { font-size: 1.2rem; font-weight: 600; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px; color: #1e3a4b; }
-        textarea { width: 100%; padding: 1rem; border-radius: 1rem; border: 1px solid #cfdfed; background: white; font-family: monospace; font-size: 0.85rem; resize: vertical; }
-        .btn-group { display: flex; flex-wrap: wrap; gap: 12px; margin: 1.2rem 0 1rem; }
-        .btn { background: #eff3f8; border: none; padding: 0.6rem 1.2rem; border-radius: 2rem; font-weight: 500; font-size: 0.85rem; cursor: pointer; font-family: inherit; color: #1e3a4b; border: 1px solid #dfe7ef; }
-        .btn-primary { background: #1f6e93; border-color: #1f6e93; color: white; }
-        .btn-primary:hover { background: #0e5577; transform: translateY(-1px); }
-        .result-area { background: #f8fafd; border-radius: 1rem; padding: 1rem; border: 1px solid #eef2f8; }
-        .code-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-        .code-table th, .code-table td { padding: 0.6rem 0.4rem; border-bottom: 1px solid #edf2f7; text-align: left; }
-        .otp-code { font-weight: 700; font-size: 1rem; color: #155f7c; }
-        .copy-icon { cursor: pointer; background: #eef2fa; padding: 4px 8px; border-radius: 30px; font-size: 0.7rem; display: inline-block; }
-        .link-section { margin-bottom: 2rem; }
-        .section-header { font-size: 1.1rem; font-weight: 600; color: #1f5e7e; margin-bottom: 1rem; padding-left: 0.5rem; border-left: 4px solid #2c7da0; }
-        .link-grid { display: flex; flex-direction: column; gap: 0.75rem; }
-        .link-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; background: #f9fbfe; padding: 0.75rem 1rem; border-radius: 1rem; border: 1px solid #eef2f8; }
-        .link-info { display: flex; flex-direction: column; gap: 4px; }
-        .link-name { font-weight: 600; color: #1f3e4f; font-size: 0.9rem; }
-        /* 隐藏真实网址 */
-        .link-url { display: none; }
-        .link-btn { background: #eef2fa; padding: 0.3rem 0.9rem; border-radius: 2rem; font-size: 0.75rem; text-decoration: none; color: #1f6e93; }
-        .link-btn:hover { background: #1f6e93; color: white; }
-        .helper-text { font-size: 0.7rem; color: #7c95ae; margin-top: 6px; }
-        .toast-msg { position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%); background: #1f2f3a; color: white; padding: 8px 18px; border-radius: 40px; font-size: 0.8rem; opacity: 0; transition: opacity 0.2s; pointer-events: none; z-index: 1000; }
-        @media (max-width: 680px) { .panel { padding: 1.2rem; } .tab-btn { padding: 0.5rem 0.9rem; } .link-row { flex-direction: column; align-items: flex-start; gap: 10px; } }
+    <title>📂 灵犀导航 · 分组可拖拽排序</title>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+    <style>body { margin: 0; }</style><style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, 'Segoe UI', 'SF Pro Text', 'PingFang SC', Roboto, 'Helvetica Neue', sans-serif; }
+        body { background: linear-gradient(145deg, #f0f5ff 0%, #e9eef5 100%); min-height: 100vh; padding: 2rem 1.5rem; }
+        .container { max-width: 1400px; margin: 0 auto; }
+        .hero { background: rgba(255,255,255,0.75); backdrop-filter: blur(12px); border-radius: 2.5rem; padding: 1.5rem 2rem; margin-bottom: 2rem; box-shadow: 0 12px 28px rgba(0,0,0,0.05); border: 1px solid rgba(255,255,255,0.5); }
+        h1 { font-size: 1.9rem; font-weight: 600; background: linear-gradient(135deg, #1f2b3c, #2c3e66); background-clip: text; -webkit-background-clip: text; color: transparent; display: inline-flex; align-items: center; gap: 12px; }
+        h1 small { font-size: 0.8rem; background: #eef2ff; color: #2c3e66; padding: 4px 12px; border-radius: 40px; font-weight: normal; color: #1f3a5f; }
+        .sub { color: #4a627a; margin-top: 8px; font-size: 0.9rem; border-left: 3px solid #3b82f6; padding-left: 14px; }
+        .add-panel { background: white; border-radius: 2rem; padding: 1.5rem; margin-bottom: 2rem; border: 1px solid rgba(0,0,0,0.05); }
+        .input-group { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; }
+        .input-field { flex: 1; min-width: 160px; }
+        .input-field label { display: block; font-size: 0.75rem; font-weight: 500; color: #4b5563; margin-bottom: 6px; }
+        .input-field input, .input-field select { width: 100%; padding: 12px 16px; border-radius: 1.5rem; border: 1.5px solid #e2e8f0; font-size: 0.95rem; outline: none; }
+        .input-field input:focus { border-color: #3b82f6; }
+        .btn-primary { background: #1e293b; color: white; border: none; padding: 12px 24px; border-radius: 2rem; font-weight: 600; cursor: pointer; }
+        .btn-primary:hover { background: #0f172a; }
+        .btn-green { background: #10b981; }
+        .btn-outline { background: #f1f5f9; border: none; padding: 8px 18px; border-radius: 2rem; cursor: pointer; }
+        .groups-container { display: flex; flex-direction: column; gap: 1.8rem; margin-top: 1rem; }
+        .group-card { background: rgba(255,255,255,0.85); border-radius: 1.8rem; border: 1px solid rgba(255,255,255,0.8); overflow: hidden; transition: box-shadow 0.2s; }
+        .group-header { display: flex; justify-content: space-between; align-items: center; padding: 0.9rem 1.5rem; background: rgba(248,250,252,0.7); border-bottom: 1px solid #eef2f8; flex-wrap: wrap; gap: 12px; }
+        .group-title-area { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        /* 分组拖拽手柄样式 */
+        .group-drag-handle {
+            font-size: 1.4rem;
+            cursor: grab;
+            color: #94a3b8;
+            padding: 0 6px;
+            user-select: none;
+            line-height: 1;
+            transition: 0.1s;
+            font-weight: 400;
+        }
+        .group-drag-handle:active { cursor: grabbing; }
+        .group-drag-handle:hover { color: #475569; }
+        .collapse-icon { font-size: 1.2rem; width: 28px; text-align: center; color: #5b6e8c; cursor: pointer; transition: 0.1s; }
+        .collapse-icon:hover { color: #1e293b; }
+        .group-name { font-size: 1.3rem; font-weight: 600; color: #1e293b; cursor: pointer; padding: 4px 12px; border-radius: 2rem; }
+        .group-name:hover { background: #eef2ff; }
+        .badge-group-count { background: #e2e8f0; padding: 4px 12px; border-radius: 30px; font-size: 0.7rem; font-weight: 500; }
+        .group-items { padding: 1rem; display: flex; flex-direction: column; gap: 12px; min-height: 80px; }
+        .group-items.collapsed { display: none; }
+        .card-item { background: white; border-radius: 1.3rem; padding: 0.7rem 1rem; display: flex; align-items: center; gap: 12px; border: 1px solid #eef2f8; transition: all 0.2s; }
+        .card-item:hover { border-color: #cbdffc; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .drag-handle { font-size: 1.6rem; cursor: grab; color: #94a3b8; padding: 0 6px; user-select: none; }
+        .card-fields { flex: 1; display: flex; flex-wrap: wrap; gap: 12px; }
+        .card-name { flex: 2; min-width: 130px; }
+        .card-url { flex: 3; min-width: 180px; }
+        .card-fields input { width: 100%; padding: 8px 12px; border-radius: 1.2rem; border: 1px solid #e2edf7; background: #fafcff; }
+        .card-actions { display: flex; gap: 6px; }
+        .btn-modify, .btn-open, .btn-delete { border: none; padding: 5px 12px; border-radius: 2rem; font-size: 0.7rem; cursor: pointer; transition: 0.1s; }
+        .btn-modify { background: #f1f5f9; color: #1f3a5f; }
+        .btn-modify:hover { background: #e2e8f0; }
+        .btn-open { background: #e0f2fe; color: #0369a1; }
+        .btn-open:hover { background: #bae6fd; }
+        .btn-delete { background: #fee2e2; color: #b91c1c; }
+        .btn-delete:hover { background: #fecaca; }
+        .empty-group-placeholder { text-align: center; color: #94a3b8; padding: 2rem; font-style: italic; }
+        footer { margin-top: 3rem; text-align: center; font-size: 0.75rem; color: #6c86a3; }
+        @media (max-width: 680px) { .card-fields { flex-direction: column; } .card-item { flex-wrap: wrap; } .group-header { flex-direction: column; align-items: stretch; } }
     </style>
 </head>
 <body>
-<div class="app-wrapper">
-    <div class="header">
-        <div class="logo-area">
-            <span class="title">🔐 安全工具箱</span>
-            <span class="sub">私有实例 · 离线2FA</span>
-        </div>
-    </div>
-    <div class="tabs-nav">
-        <button class="tab-btn active" data-tab="tab-2fa">🔢 双重验证码</button>
-        <button class="tab-btn" data-tab="tab-email">📧 邮箱服务</button>
-        <button class="tab-btn" data-tab="tab-2fa-links">🔑 2FA 辅助站</button>
-        <button class="tab-btn" data-tab="tab-fb">📘 Facebook 工具</button>
-        <button class="tab-btn" data-tab="tab-ip">🌐 环境/IP检测</button>
-    </div>
-
-    <!-- 面板1: 2FA生成器 -->
-    <div id="tab-2fa" class="panel active-panel">
-        <div class="generator-card">
-            <div class="card-title">📋 双重验证码生成器 (TOTP)</div>
-            <textarea id="totpKeysInput" rows="4" placeholder="请输入 Base32 密钥，每行一个&#10;例如：&#10;JBSWY3DPEHPK3PXP&#10;ORUGKIDROJUBW2XOMRGHE2LOM4"></textarea>
-            <div class="btn-group">
-                <button id="genOtpBtn" class="btn btn-primary">✨ 生成验证码</button>
-                <button id="copyAllResultsBtn" class="btn btn-secondary">📋 复制所有结果</button>
-                <button id="copyCodesOnlyBtn" class="btn btn-secondary">🔢 仅复制验证码</button>
-            </div>
-            <div class="helper-text">⏱️ 基于时间的一次性密码 (TOTP 30秒)，密钥需为 Base32 格式。</div>
-        </div>
-        <div class="result-area">
-            <div style="display: flex; justify-content: space-between; margin-bottom: 12px;"><span>✅ 验证码结果</span><span id="statsCount" style="font-size:0.75rem; background:#eef2f8; padding:2px 10px; border-radius:20px;">0 个密钥</span></div>
-            <div id="otpResultTable">点击「生成验证码」获取动态口令</div>
-        </div>
-    </div>
-
-    <!-- 面板2: 邮箱服务（网址已隐藏） -->
-    <div id="tab-email" class="panel">
-        <div class="link-section"><div class="section-header">📬 主要邮箱登录 / 辅助收件</div>
-            <div class="link-grid">
-                <div class="link-row"><div class="link-info"><span class="link-name">微软账户管理中心</span><span class="link-url" style="display:none;">account.microsoft.com/account</span></div><a class="link-btn" href="https://account.microsoft.com/account" target="_blank" rel="noopener">访问 →</a></div>
-                <div class="link-row"><div class="link-info"><span class="link-name">SMVmail 临时邮箱</span><span class="link-url" style="display:none;">smvmail.com</span></div><a class="link-btn" href="https://smvmail.com/" target="_blank" rel="noopener">访问 →</a></div>
-                <div class="link-row"><div class="link-info"><span class="link-name">fviainboxes 辅助邮箱</span><span class="link-url" style="display:none;">fviainboxes.com</span></div><a class="link-btn" href="https://fviainboxes.com/" target="_blank" rel="noopener">访问 →</a></div>
-                <div class="link-row"><div class="link-info"><span class="link-name">FirstMail 登录页</span><span class="link-url" style="display:none;">firstmail.ltd/webmail/login</span></div><a class="link-btn" href="https://firstmail.ltd/webmail/login" target="_blank" rel="noopener">登录 →</a></div>
-                <div class="link-row"><div class="link-info"><span class="link-name">FirstMail 后缀入口</span><span class="link-url" style="display:none;">firstmail.ltd/webmail</span></div><a class="link-btn" href="https://firstmail.ltd/webmail" target="_blank" rel="noopener">访问 →</a></div>
-            </div>
-        </div>
-        <div class="link-section"><div class="section-header">📎 临时辅助邮箱教程</div>
-            <div class="link-grid"><div class="link-row"><div class="link-info"><span class="link-name">生成教程 (Google Drive)</span><span class="link-url" style="display:none;">drive.google.com/...</span></div><a class="link-btn" href="https://drive.google.com/file/d/1fSL8DA-Rf670Vhf5NrafTDuiSmVFv9aP/view?usp=sharing" target="_blank" rel="noopener">查看教程 →</a></div></div>
-        </div>
-    </div>
-
-    <!-- 面板3: 2FA 辅助站点（网址已隐藏） -->
-    <div id="tab-2fa-links" class="panel">
-        <div class="link-section"><div class="section-header">🔐 在线2FA生成器 / 谷歌验证器替代</div>
-            <div class="link-grid">
-                <div class="link-row"><div class="link-info"><span class="link-name">2FA.page</span><span class="link-url" style="display:none;">2fa.page</span></div><a class="link-btn" href="https://2fa.page/" target="_blank" rel="noopener">打开 →</a></div>
-                <div class="link-row"><div class="link-info"><span class="link-name">2FA.vip</span><span class="link-url" style="display:none;">2fa.vip</span></div><a class="link-btn" href="https://2fa.vip/" target="_blank" rel="noopener">打开 →</a></div>
-                <div class="link-row"><div class="link-info"><span class="link-name">二级验证修改教程</span><span class="link-url" style="display:none;">cifnews.com/article/157579</span></div><a class="link-btn" href="https://www.cifnews.com/article/157579" target="_blank" rel="noopener">阅读教程 →</a></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- 面板4: Facebook 工具（网址已隐藏） -->
-    <div id="tab-fb" class="panel">
-        <div class="link-section"><div class="section-header">📘 Facebook 辅助工具</div>
-            <div class="link-grid">
-                <div class="link-row"><div class="link-info"><span class="link-name">inboxes.com (FB辅助邮箱)</span><span class="link-url" style="display:none;">inboxes.com</span></div><a class="link-btn" href="https://inboxes.com/" target="_blank" rel="noopener">访问 →</a></div>
-                <div class="link-row"><div class="link-info"><span class="link-name">跳过WS验证码 (Meta授权)</span><span class="link-url" style="display:none;">auth.meta.com</span></div><a class="link-btn" href="https://auth.meta.com/" target="_blank" rel="noopener">打开 →</a></div>
-                <div class="link-row"><div class="link-info"><span class="link-name">查看Facebook环境地区</span><span class="link-url" style="display:none;">facebook.com/primary_location/info</span></div><a class="link-btn" href="https://www.facebook.com/primary_location/info" target="_blank" rel="noopener">查看地区 →</a></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- 面板5: 环境检测（网址已隐藏） -->
-    <div id="tab-ip" class="panel">
-        <div class="link-section"><div class="section-header">🌍 IP 风险评估 & 环境检测</div>
-            <div class="link-grid">
-                <div class="link-row"><div class="link-info"><span class="link-name">ping0.cc · IP风险类型</span><span class="link-url" style="display:none;">ping0.cc</span></div><a class="link-btn" href="https://ping0.cc/" target="_blank" rel="noopener">查询IP →</a></div>
-                <div class="link-row"><div class="link-info"><span class="link-name">Facebook 地区信息 (再次)</span><span class="link-url" style="display:none;">facebook.com/primary_location/info</span></div><a class="link-btn" href="https://www.facebook.com/primary_location/info" target="_blank" rel="noopener">跳转 →</a></div>
-            </div>
-        </div>
-    </div>
+<div class="container">
+    <div class="hero"><h1>📂 灵犀导航 <small>分组自由拖拽 · 韩国业务专用</small></h1><div class="sub">✨ 拖拽分组左侧 ⋮⋮ 调整分组顺序 | 书签跨组拖拽 | 双击分组名重命名 | 一键分享</div></div>
+    <div class="add-panel"><div class="input-group"><div class="input-field"><label>📛 名称</label><input type="text" id="siteNameInput" placeholder="网站名称"></div><div class="input-field"><label>🔗 网址</label><input type="text" id="siteUrlInput" placeholder="https://"></div><div class="input-field"><label>📁 分组</label><select id="groupSelect"><option value="1776085723050-93jjfzpq">重粉库</option><option value="1776085723050-3pxy1qo1">每日数据报表</option><option value="1776087530903-2fyk8pwg">平台做单页面</option><option value="1776086090716-e2fuivu1">工具下载链接</option><option value="1776085723050-f09m4s22">新人必看</option><option value="1776086152892-3pweuhr8">telegram群组</option><option value="1776086251905-5fe5cw5l">工具邀请链接</option></select></div><button class="btn-primary" id="addBookmarkBtn">📌 添加书签</button></div></div>
+    <div style="display:flex; justify-content:space-between; margin-bottom:1rem;"><h2>📚 分组书签</h2><button class="btn-outline" id="addGroupBtn">+ 新建分组</button></div>
+    <div id="groupsContainer" class="groups-container"><div class="group-card" data-group-id="1776085723050-93jjfzpq"><div class="group-header"><div class="group-title-area"><div class="group-drag-handle" title="拖拽调整分组顺序">⋮⋮</div><span class="collapse-icon" style="cursor: pointer;">▼</span><span class="group-name">重粉库</span><span class="badge-group-count">2个站点</span></div><button class="btn-outline" style="background: rgb(254, 226, 226); color: rgb(185, 28, 28);">删除分组</button></div><div class="group-items"><div class="card-item" data-id="1776085848706-ureisl5z"><div class="drag-handle">⋮⋮</div><div class="card-fields"><input class="card-name"><input class="card-url"></div><div class="card-actions"><button class="btn-open">打开</button><button class="btn-modify">修改</button><button class="btn-delete">删除</button></div></div><div class="card-item" data-id="1776085862457-o36rhzaj"><div class="drag-handle">⋮⋮</div><div class="card-fields"><input class="card-name"><input class="card-url"></div><div class="card-actions"><button class="btn-open">打开</button><button class="btn-modify">修改</button><button class="btn-delete">删除</button></div></div></div></div><div class="group-card" data-group-id="1776085723050-3pxy1qo1"><div class="group-header"><div class="group-title-area"><div class="group-drag-handle" title="拖拽调整分组顺序">⋮⋮</div><span class="collapse-icon" style="cursor: pointer;">▼</span><span class="group-name">每日数据报表</span><span class="badge-group-count">3个站点</span></div><button class="btn-outline" style="background: rgb(254, 226, 226); color: rgb(185, 28, 28);">删除分组</button></div><div class="group-items"><div class="card-item" data-id="1776086041631-6j3qvu8g"><div class="drag-handle">⋮⋮</div><div class="card-fields"><input class="card-name"><input class="card-url"></div><div class="card-actions"><button class="btn-open">打开</button><button class="btn-modify">修改</button><button class="btn-delete">删除</button></div></div><div class="card-item" data-id="1776086050994-q5jwgoqs"><div class="drag-handle">⋮⋮</div><div class="card-fields"><input class="card-name"><input class="card-url"></div><div class="card-actions"><button class="btn-open">打开</button><button class="btn-modify">修改</button><button class="btn-delete">删除</button></div></div><div class="card-item" data-id="1776086387429-73oqp1pm"><div class="drag-handle">⋮⋮</div><div class="card-fields"><input class="card-name"><input class="card-url"></div><div class="card-actions"><button class="btn-open">打开</button><button class="btn-modify">修改</button><button class="btn-delete">删除</button></div></div></div></div><div class="group-card" data-group-id="1776087530903-2fyk8pwg"><div class="group-header"><div class="group-title-area"><div class="group-drag-handle" title="拖拽调整分组顺序">⋮⋮</div><span class="collapse-icon" style="cursor: pointer;">▼</span><span class="group-name">平台做单页面</span><span class="badge-group-count">3个站点</span></div><button class="btn-outline" style="background: rgb(254, 226, 226); color: rgb(185, 28, 28);">删除分组</button></div><div class="group-items"><div class="card-item" data-id="1776087553177-wulkw2ef"><div class="drag-handle">⋮⋮</div><div class="card-fields"><input class="card-name"><input class="card-url"></div><div class="card-actions"><button class="btn-open">打开</button><button class="btn-modify">修改</button><button class="btn-delete">删除</button></div></div><div class="card-item" data-id="1776087568923-676zom5d"><div class="drag-handle">⋮⋮</div><div class="card-fields"><input class="card-name"><input class="card-url"></div><div class="card-actions"><button class="btn-open">打开</button><button class="btn-modify">修改</button><button class="btn-delete">删除</button></div></div><div class="card-item" data-id="1776087580338-0b79mh9u"><div class="drag-handle">⋮⋮</div><div class="card-fields"><input class="card-name"><input class="card-url"></div><div class="card-actions"><button class="btn-open">打开</button><button class="btn-modify">修改</button><button class="btn-delete">删除</button></div></div></div></div><div class="group-card" data-group-id="1776086090716-e2fuivu1"><div class="group-header"><div class="group-title-area"><div class="group-drag-handle" title="拖拽调整分组顺序">⋮⋮</div><span class="collapse-icon" style="cursor: pointer;">▼</span><span class="group-name">工具下载链接</span><span class="badge-group-count">3个站点</span></div><button class="btn-outline" style="background: rgb(254, 226, 226); color: rgb(185, 28, 28);">删除分组</button></div><div class="group-items"><div class="card-item" data-id="1776086108903-zfxbnd1x"><div class="drag-handle">⋮⋮</div><div class="card-fields"><input class="card-name"><input class="card-url"></div><div class="card-actions"><button class="btn-open">打开</button><button class="btn-modify">修改</button><button class="btn-delete">删除</button></div></div><div class="card-item" data-id="1776086121386-u0gv3i20"><div class="drag-handle">⋮⋮</div><div class="card-fields"><input class="card-name"><input class="card-url"></div><div class="card-actions"><button class="btn-open">打开</button><button class="btn-modify">修改</button><button class="btn-delete">删除</button></div></div><div class="card-item" data-id="1776086133443-h05d4bvg"><div class="drag-handle">⋮⋮</div><div class="card-fields"><input class="card-name"><input class="card-url"></div><div class="card-actions"><button class="btn-open">打开</button><button class="btn-modify">修改</button><button class="btn-delete">删除</button></div></div></div></div><div class="group-card" data-group-id="1776085723050-f09m4s22"><div class="group-header"><div class="group-title-area"><div class="group-drag-handle" title="拖拽调整分组顺序">⋮⋮</div><span class="collapse-icon" style="cursor: pointer;">▼</span><span class="group-name">新人必看</span><span class="badge-group-count">6个站点</span></div><button class="btn-outline" style="background: rgb(254, 226, 226); color: rgb(185, 28, 28);">删除分组</button></div><div class="group-items"><div class="card-item" data-id="1776085911420-uqr9s7ez"><div class="drag-handle">⋮⋮</div><div class="card-fields"><input class="card-name"><input class="card-url"></div><div class="card-actions"><button class="btn-open">打开</button><button class="btn-modify">修改</button><button class="btn-delete">删除</button></div></div><div class="card-item" data-id="1776085947378-qkcclsr1"><div class="drag-handle">⋮⋮</div><div class="card-fields"><input class="card-name"><input class="card-url"></div><div class="card-actions"><button class="btn-open">打开</button><button class="btn-modify">修改</button><button class="btn-delete">删除</button></div></div><div class="card-item" data-id="1776085975219-fmqvgv2r"><div class="drag-handle">⋮⋮</div><div class="card-fields"><input class="card-name"><input class="card-url"></div><div class="card-actions"><button class="btn-open">打开</button><button class="btn-modify">修改</button><button class="btn-delete">删除</button></div></div><div class="card-item" data-id="1776085988263-8l8jxpsh"><div class="drag-handle">⋮⋮</div><div class="card-fields"><input class="card-name"><input class="card-url"></div><div class="card-actions"><button class="btn-open">打开</button><button class="btn-modify">修改</button><button class="btn-delete">删除</button></div></div><div class="card-item" data-id="1776350475064-snworzds"><div class="drag-handle">⋮⋮</div><div class="card-fields"><input class="card-name"><input class="card-url"></div><div class="card-actions"><button class="btn-open">打开</button><button class="btn-modify">修改</button><button class="btn-delete">删除</button></div></div><div class="card-item" data-id="1776350772471-4mjzq41k"><div class="drag-handle">⋮⋮</div><div class="card-fields"><input class="card-name"><input class="card-url"></div><div class="card-actions"><button class="btn-open">打开</button><button class="btn-modify">修改</button><button class="btn-delete">删除</button></div></div></div></div><div class="group-card" data-group-id="1776086152892-3pweuhr8"><div class="group-header"><div class="group-title-area"><div class="group-drag-handle" title="拖拽调整分组顺序">⋮⋮</div><span class="collapse-icon" style="cursor: pointer;">▼</span><span class="group-name">telegram群组</span><span class="badge-group-count">7个站点</span></div><button class="btn-outline" style="background: rgb(254, 226, 226); color: rgb(185, 28, 28);">删除分组</button></div><div class="group-items"><div class="card-item" data-id="1776086170495-qswxvmx9"><div class="drag-handle">⋮⋮</div><div class="card-fields"><input class="card-name"><input class="card-url"></div><div class="card-actions"><button class="btn-open">打开</button><button class="btn-modify">修改</button><button class="btn-delete">删除</button></div></div><div class="card-item" data-id="1776086180578-st3x8o9z"><div class="drag-handle">⋮⋮</div><div class="card-fields"><input class="card-name"><input class="card-url"></div><div class="card-actions"><button class="btn-open">打开</button><button class="btn-modify">修改</button><button class="btn-delete">删除</button></div></div><div class="card-item" data-id="1776086191377-5ix014qr"><div class="drag-handle">⋮⋮</div><div class="card-fields"><input class="card-name"><input class="card-url"></div><div class="card-actions"><button class="btn-open">打开</button><button class="btn-modify">修改</button><button class="btn-delete">删除</button></div></div><div class="card-item" data-id="1776086311689-d3h25egr"><div class="drag-handle">⋮⋮</div><div class="card-fields"><input class="card-name"><input class="card-url"></div><div class="card-actions"><button class="btn-open">打开</button><button class="btn-modify">修改</button><button class="btn-delete">删除</button></div></div><div class="card-item" data-id="1776086321147-ck0lu9tk"><div class="drag-handle">⋮⋮</div><div class="card-fields"><input class="card-name"><input class="card-url"></div><div class="card-actions"><button class="btn-open">打开</button><button class="btn-modify">修改</button><button class="btn-delete">删除</button></div></div><div class="card-item" data-id="1776086331308-b01o85gq"><div class="drag-handle">⋮⋮</div><div class="card-fields"><input class="card-name"><input class="card-url"></div><div class="card-actions"><button class="btn-open">打开</button><button class="btn-modify">修改</button><button class="btn-delete">删除</button></div></div><div class="card-item" data-id="1776086342342-r8p6oem0"><div class="drag-handle">⋮⋮</div><div class="card-fields"><input class="card-name"><input class="card-url"></div><div class="card-actions"><button class="btn-open">打开</button><button class="btn-modify">修改</button><button class="btn-delete">删除</button></div></div></div></div><div class="group-card" data-group-id="1776086251905-5fe5cw5l"><div class="group-header"><div class="group-title-area"><div class="group-drag-handle" title="拖拽调整分组顺序">⋮⋮</div><span class="collapse-icon" style="cursor: pointer;">▼</span><span class="group-name">工具邀请链接</span><span class="badge-group-count">2个站点</span></div><button class="btn-outline" style="background: rgb(254, 226, 226); color: rgb(185, 28, 28);">删除分组</button></div><div class="group-items"><div class="card-item" data-id="1776086256435-0qcw4sk0"><div class="drag-handle">⋮⋮</div><div class="card-fields"><input class="card-name"><input class="card-url"></div><div class="card-actions"><button class="btn-open">打开</button><button class="btn-modify">修改</button><button class="btn-delete">删除</button></div></div><div class="card-item" data-id="1776087393703-wvm1a7vx"><div class="drag-handle">⋮⋮</div><div class="card-fields"><input class="card-name"><input class="card-url"></div><div class="card-actions"><button class="btn-open">打开</button><button class="btn-modify">修改</button><button class="btn-delete">删除</button></div></div></div></div></div>
+    <div style="display: flex; justify-content: flex-end; margin-top: 2rem;"><button class="btn-primary btn-green" id="saveShareBtn">💾 保存当前导航到本文件</button></div>
+    <footer>拖拽分组左侧手柄可随意调整分组顺序；拖拽书签左侧手柄可跨组移动；双击分组名可编辑。</footer>
 </div>
-<div id="toastMsg" class="toast-msg">已复制</div>
-
 <script>
-    // ==================== 2FA TOTP 核心功能 ====================
-    const BASE32_ALPH = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
-    function base32Decode(str) {
-        let clean = str.replace(/\s/g, '').toUpperCase();
-        if (clean.includes('=')) clean = clean.substring(0, clean.indexOf('='));
-        const buf = [];
-        let bits = 0, value = 0;
-        for (let i = 0; i < clean.length; i++) {
-            const idx = BASE32_ALPH.indexOf(clean[i]);
-            if (idx === -1) throw new Error(`无效字符 ${clean[i]}`);
-            value = (value << 5) | idx;
-            bits += 5;
-            if (bits >= 8) { buf.push((value >> (bits - 8)) & 0xff); bits -= 8; }
+    // ======================= 原始分组数据（韩国业务链接）=========================
+    const INITIAL_GROUPS = [
+  {
+    "id": "1776085723050-93jjfzpq",
+    "name": "重粉库",
+    "items": [
+      {
+        "id": "1776085848706-ureisl5z",
+        "name": "FB重粉库登记",
+        "url": "https://facebook.io-links.top/"
+      },
+      {
+        "id": "1776085862457-o36rhzaj",
+        "name": "FB客户ID查询",
+        "url": "https://barrazacarlos.com/web-tools/zh/find-facebook-id"
+      }
+    ]
+  },
+  {
+    "id": "1776085723050-3pxy1qo1",
+    "name": "每日数据报表",
+    "items": [
+      {
+        "id": "1776086041631-6j3qvu8g",
+        "name": "组员新增表单",
+        "url": "https://www.notion.so/32dd9c22438a80f0b0e2fc31c075086f?pvs=106"
+      },
+      {
+        "id": "1776086050994-q5jwgoqs",
+        "name": "组员存活表单",
+        "url": "https://www.notion.so/32ed9c22438a80f1b14fc55a297b4ec9?pvs=106"
+      },
+      {
+        "id": "1776086387429-73oqp1pm",
+        "name": "人员库",
+        "url": "https://www.notion.so/330d9c22438a80599c98da6e20be8d05?v=330d9c22438a806fa9a8000cf4f0d66d&source=copy_link"
+      }
+    ]
+  },
+  {
+    "id": "1776087530903-2fyk8pwg",
+    "name": "平台做单页面",
+    "items": [
+      {
+        "id": "1776087553177-wulkw2ef",
+        "name": "AI工作平台telegram",
+        "url": "https://t.me/smartlyio_bot"
+      },
+      {
+        "id": "1776087568923-676zom5d",
+        "name": "AI聆听页面",
+        "url": "https://music2.io-links.top/"
+      },
+      {
+        "id": "1776087580338-0b79mh9u",
+        "name": "APP投票页面",
+        "url": "https://smartsy.io-links.top/"
+      }
+    ]
+  },
+  {
+    "id": "1776086090716-e2fuivu1",
+    "name": "工具下载链接",
+    "items": [
+      {
+        "id": "1776086108903-zfxbnd1x",
+        "name": "独角兽下载",
+        "url": "https://dujiaoshouai.com/dujiaoshou-download?utm=dujiaoshou"
+      },
+      {
+        "id": "1776086121386-u0gv3i20",
+        "name": "微软邮箱登录",
+        "url": "https://www.microsoft.com/zh-cn/microsoft-365/outlook/log-in"
+      },
+      {
+        "id": "1776086133443-h05d4bvg",
+        "name": "谷歌浏览器下载",
+        "url": "https://www.google.com/intl/zh-CN/chrome/"
+      }
+    ]
+  },
+  {
+    "id": "1776085723050-f09m4s22",
+    "name": "新人必看",
+    "items": [
+      {
+        "id": "1776085911420-uqr9s7ez",
+        "name": "新人培训",
+        "url": "https://docs.google.com/document/d/1_AGkHcRBgTAXZ64bA1RD7H4J1AOVyjqdTIuBdLe3hEU/edit?usp=sharing"
+      },
+      {
+        "id": "1776085947378-qkcclsr1",
+        "name": "公司纪律手册",
+        "url": "https://www.notion.so/332d9c22438a806293eac31498c94c9c?source=copy_link"
+      },
+      {
+        "id": "1776085975219-fmqvgv2r",
+        "name": "成功案例-上集",
+        "url": "https://drive.google.com/file/d/1cFOcqb2qtsnuIB5R-62lfgHim3NWQ9x-/view?usp=sharing"
+      },
+      {
+        "id": "1776085988263-8l8jxpsh",
+        "name": "成功案例-下集",
+        "url": "https://drive.google.com/file/d/1FbL9b7i9_8L7Q8dTqF6f9QjYP8GJZSL4/view?usp=sharing"
+      },
+      {
+        "id": "1776350475064-snworzds",
+        "name": "话术和技巧",
+        "url": "https://hongyun-github-knqen7z16-apcd1234.vercel.app"
+      },
+      {
+        "id": "1776350772471-4mjzq41k",
+        "name": "1-5天聊天和注意事项【访问权限需要联系管理获取】",
+        "url": "https://hongyun-github-kwi40xcu8-apcd1234.vercel.app"
+      }
+    ]
+  },
+  {
+    "id": "1776086152892-3pweuhr8",
+    "name": "telegram群组",
+    "items": [
+      {
+        "id": "1776086170495-qswxvmx9",
+        "name": "韩国业务群链接 复制到telegram打开",
+        "url": "https://t.me/+BicuHhCOVIUzZWY9"
+      },
+      {
+        "id": "1776086180578-st3x8o9z",
+        "name": "韩国问题解决群 复制到telegram打开",
+        "url": "https://t.me/+Lf2aI9mOHa1jMTll"
+      },
+      {
+        "id": "1776086191377-5ix014qr",
+        "name": "海外AI群  复制到telegram打开",
+        "url": "https://t.me/+M_CEdahndvAxZmU9"
+      },
+      {
+        "id": "1776086311689-d3h25egr",
+        "name": "韩国线上翻译群",
+        "url": "https://t.me/+2fErT61dafU3OGQ1"
+      },
+      {
+        "id": "1776086321147-ck0lu9tk",
+        "name": "韩国敬语翻译群",
+        "url": "https://t.me/+2SMkCsBu_Q9lNGU1"
+      },
+      {
+        "id": "1776086331308-b01o85gq",
+        "name": "韩国语音群",
+        "url": "https://t.me/+m12Rk9VomC5iMmFl"
+      },
+      {
+        "id": "1776086342342-r8p6oem0",
+        "name": "FB、LINE上号佳峰群  复制到telegram打开",
+        "url": "https://t.me/+zUiQurZzyrIxNTg1"
+      }
+    ]
+  },
+  {
+    "id": "1776086251905-5fe5cw5l",
+    "name": "工具邀请链接",
+    "items": [
+      {
+        "id": "1776086256435-0qcw4sk0",
+        "name": "Lark",
+        "url": "https://xjp0tbxmfymx.jp.larksuite.com/invite/78fFeSbaeajp1?join=1&team_name=%E9%85%B7"
+      },
+      {
+        "id": "1776087393703-wvm1a7vx",
+        "name": "测试",
+        "url": "https://11222112"
+      }
+    ]
+  }
+];
+    // ======================= 全局变量 ========================
+    let groups = JSON.parse(JSON.stringify(INITIAL_GROUPS));
+    let collapsedGroupIds = new Set();          // 存储折叠的分组id
+    let groupSortableInstance = null;           // 分组拖拽实例
+    let bookmarkSortableInstances = [];         // 书签拖拽实例列表
+
+    // 辅助函数
+    function generateId() { return Date.now() + '-' + Math.random().toString(36).substring(2, 10); }
+    
+    function updateGroupSelect() {
+        const sel = document.getElementById('groupSelect');
+        if (!sel) return;
+        sel.innerHTML = '';
+        groups.forEach(g => {
+            const opt = document.createElement('option');
+            opt.value = g.id;
+            opt.textContent = g.name;
+            sel.appendChild(opt);
+        });
+        if (groups.length === 0) {
+            const opt = document.createElement('option');
+            opt.textContent = '暂无分组，请先创建分组';
+            opt.disabled = true;
+            sel.appendChild(opt);
         }
-        return new Uint8Array(buf);
-    }
-    async function hmacSha1(key, msg) {
-        const cryptoKey = await crypto.subtle.importKey("raw", key, { name: "HMAC", hash: "SHA-1" }, false, ["sign"]);
-        const sig = await crypto.subtle.sign("HMAC", cryptoKey, msg);
-        return new Uint8Array(sig);
-    }
-    function truncate(hmac, digits=6) {
-        const offset = hmac[hmac.length-1] & 0x0f;
-        const code = ((hmac[offset] & 0x7f) << 24) | ((hmac[offset+1] & 0xff) << 16) | ((hmac[offset+2] & 0xff) << 8) | (hmac[offset+3] & 0xff);
-        return (code % Math.pow(10, digits)).toString().padStart(digits, '0');
-    }
-    async function generateTOTP(secret) {
-        try {
-            const key = base32Decode(secret);
-            if (key.length === 0) throw new Error();
-            const epoch = Math.floor(Date.now() / 1000);
-            const counter = Math.floor(epoch / 30);
-            const msg = new ArrayBuffer(8);
-            new DataView(msg).setUint32(4, counter, false);
-            const hmac = await hmacSha1(key, new Uint8Array(msg));
-            const otp = truncate(hmac, 6);
-            const remaining = 30 - (epoch % 30);
-            return { otp, remaining, error: false };
-        } catch(e) { return { otp: "❌ 无效密钥", remaining: 0, error: true }; }
     }
 
-    const textarea = document.getElementById('totpKeysInput');
-    const genBtn = document.getElementById('genOtpBtn');
-    const copyAllBtn = document.getElementById('copyAllResultsBtn');
-    const copyCodesBtn = document.getElementById('copyCodesOnlyBtn');
-    const resultDiv = document.getElementById('otpResultTable');
-    const statsSpan = document.getElementById('statsCount');
-    let currentResults = [];
-
-    function escapeHtml(str) { return str.replace(/[&<>]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[m])); }
-    function showToast(msg) {
-        const toast = document.getElementById('toastMsg');
-        toast.textContent = msg;
-        toast.style.opacity = '1';
-        setTimeout(() => toast.style.opacity = '0', 1600);
-    }
-    async function copyToClipboard(text, msg) {
-        try { await navigator.clipboard.writeText(text); showToast(msg); } catch(e) { const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); showToast(msg); }
+    function toggleCollapse(gid) {
+        if (collapsedGroupIds.has(gid)) collapsedGroupIds.delete(gid);
+        else collapsedGroupIds.add(gid);
+        renderAllGroups();  // 重新渲染保持折叠状态
     }
 
-    function renderResults() {
-        if (!currentResults.length) { resultDiv.innerHTML = `<div style="text-align:center; padding:2rem;">暂无验证码</div>`; statsSpan.innerText = `0 个密钥`; return; }
-        let valid = currentResults.filter(r=>!r.error).length;
-        statsSpan.innerText = `${currentResults.length} 个密钥 (有效 ${valid})`;
-        let html = `<table class="code-table"><thead><tr><th>密钥</th><th>验证码</th><th></th></thead><tbody>`;
-        for (let i=0;i<currentResults.length;i++) {
-            const r = currentResults[i];
-            const shortKey = r.keyLine.length>28 ? r.keyLine.substring(0,25)+'…' : r.keyLine;
-            const codeHtml = r.error ? `<span style="color:#b91c1c;">${r.otp}</span>` : `<span class="otp-code">${r.otp}</span><span style="font-size:0.7rem;">(${r.remaining}s)</span>`;
-            html += `<tr><td title="${escapeHtml(r.keyLine)}">${escapeHtml(shortKey)}</td><td>${codeHtml}</td><td><span class="copy-icon" data-idx="${i}" data-code="${r.error?'':r.otp}">📋 复制</span></td></tr>`;
+    // 创建书签卡片 (完全保留原功能)
+    function createCardElement(link, groupId) {
+        const div = document.createElement('div');
+        div.className = 'card-item';
+        div.setAttribute('data-id', link.id);
+        const drag = document.createElement('div');
+        drag.className = 'drag-handle';
+        drag.innerText = '⋮⋮';
+        const fd = document.createElement('div');
+        fd.className = 'card-fields';
+        const ni = document.createElement('input');
+        ni.className = 'card-name';
+        ni.value = link.name;
+        const ui = document.createElement('input');
+        ui.className = 'card-url';
+        ui.value = link.url;
+        fd.append(ni, ui);
+        const acts = document.createElement('div');
+        acts.className = 'card-actions';
+        const openB = document.createElement('button');
+        openB.className = 'btn-open';
+        openB.innerText = '打开';
+        const modB = document.createElement('button');
+        modB.className = 'btn-modify';
+        modB.innerText = '修改';
+        const delB = document.createElement('button');
+        delB.className = 'btn-delete';
+        delB.innerText = '删除';
+        acts.append(openB, modB, delB);
+        div.append(drag, fd, acts);
+        
+        openB.onclick = () => {
+            let u = ui.value.trim();
+            if (!u) { alert("网址为空"); return; }
+            if (!u.startsWith('http')) u = 'https://' + u;
+            window.open(u, '_blank');
+        };
+        modB.onclick = () => {
+            let n = ni.value.trim(), u = ui.value.trim();
+            if (n && u) {
+                if (!u.startsWith('http')) u = 'https://' + u;
+                for (let g of groups) {
+                    let item = g.items.find(i => i.id === link.id);
+                    if (item) {
+                        item.name = n;
+                        item.url = u;
+                        break;
+                    }
+                }
+                renderAllGroups();
+            } else {
+                alert("名称和网址都不能为空");
+            }
+        };
+        delB.onclick = () => {
+            if (confirm('确定删除该书签？')) {
+                for (let g of groups) {
+                    let idx = g.items.findIndex(i => i.id === link.id);
+                    if (idx !== -1) {
+                        g.items.splice(idx, 1);
+                        break;
+                    }
+                }
+                renderAllGroups();
+            }
+        };
+        return div;
+    }
+
+    // 从当前 DOM 同步 groups 数据 (用于书签拖拽后同步)
+    function syncGroupsFromDOM() {
+        const groupElements = document.querySelectorAll('.group-card');
+        const newGroups = [];
+        for (let groupEl of groupElements) {
+            const gid = groupEl.getAttribute('data-group-id');
+            let oldGroup = groups.find(g => g.id === gid);
+            if (!oldGroup) continue;
+            const itemsContainer = groupEl.querySelector('.group-items');
+            if (!itemsContainer) continue;
+            const cardItems = itemsContainer.querySelectorAll('.card-item');
+            const groupItems = [];
+            for (let card of cardItems) {
+                const cardId = card.getAttribute('data-id');
+                const nameInput = card.querySelector('.card-name');
+                const urlInput = card.querySelector('.card-url');
+                if (!nameInput || !urlInput) continue;
+                let name = nameInput.value.trim();
+                let url = urlInput.value.trim();
+                if (name === "") name = "未命名";
+                if (url === "") url = "#";
+                if (!url.startsWith('http')) url = 'https://' + url;
+                let finalId = cardId;
+                let found = false;
+                for (let g of groups) {
+                    if (g.items.find(i => i.id === cardId)) { found = true; break; }
+                }
+                if (!finalId || !found) finalId = generateId();
+                groupItems.push({ id: finalId, name: name, url: url });
+            }
+            newGroups.push({ id: gid, name: oldGroup.name, items: groupItems });
         }
-        html += `</tbody></table>`;
-        resultDiv.innerHTML = html;
-        document.querySelectorAll('.copy-icon[data-idx]').forEach(el => {
-            el.addEventListener('click', (e) => {
-                let idx = parseInt(el.getAttribute('data-idx'));
-                if (!isNaN(idx) && currentResults[idx] && !currentResults[idx].error) copyToClipboard(currentResults[idx].otp, `验证码 ${currentResults[idx].otp} 已复制`);
-                else showToast("无法复制无效密钥");
+        if (newGroups.length) groups = newGroups;
+        if (groups.length === 0) {
+            groups = [{ id: generateId(), name: '我的收藏', items: [] }];
+        }
+        updateGroupSelect();
+    }
+
+    // 初始化书签拖拽 (每个未折叠的分组内)
+    function initBookmarkSortable() {
+        if (bookmarkSortableInstances.length) {
+            bookmarkSortableInstances.forEach(inst => inst.destroy());
+            bookmarkSortableInstances = [];
+        }
+        const containers = document.querySelectorAll('.group-items:not(.collapsed)');
+        containers.forEach(container => {
+            const sortable = new Sortable(container, {
+                handle: '.drag-handle',
+                group: { name: 'sharedBookmarks', pull: true, revertClone: false, put: true },
+                animation: 200,
+                onEnd: () => {
+                    syncGroupsFromDOM();
+                    renderAllGroups();  // 刷新使计数和顺序统一
+                }
             });
+            bookmarkSortableInstances.push(sortable);
         });
     }
 
-    async function generateAll() {
-        const lines = textarea.value.split(/\r?\n/).filter(l=>l.trim().length>0);
-        if (!lines.length) { showToast("请输入密钥"); return; }
-        resultDiv.innerHTML = `<div style="padding:2rem;text-align:center;">⏳ 生成中...</div>`;
-        let results = [];
-        for (let line of lines) {
-            let secret = line.trim();
-            let { otp, remaining, error } = await generateTOTP(secret);
-            results.push({ keyLine: secret, otp, remaining, error });
+    // 初始化分组拖拽 (整个分组容器)
+    function initGroupSortable() {
+        if (groupSortableInstance) {
+            groupSortableInstance.destroy();
+            groupSortableInstance = null;
         }
-        currentResults = results;
-        renderResults();
-    }
-    function copyAll() {
-        if (!currentResults.length) { showToast("没有结果"); return; }
-        let txt = currentResults.map(r => `${r.keyLine} : ${r.error?"无效密钥":r.otp}`).join("\n");
-        copyToClipboard(txt, "已复制所有结果");
-    }
-    function copyCodesOnly() {
-        let codes = currentResults.filter(r=>!r.error).map(r=>r.otp);
-        if (!codes.length) { showToast("无有效验证码"); return; }
-        copyToClipboard(codes.join("\n"), `已复制 ${codes.length} 个验证码`);
-    }
-
-    genBtn.addEventListener('click', generateAll);
-    copyAllBtn.addEventListener('click', copyAll);
-    copyCodesBtn.addEventListener('click', copyCodesOnly);
-    if (textarea.value.trim() === "") textarea.value = "JBSWY3DPEHPK3PXP\nORUGKIDROJUBW2XOMRGHE2LOM4";
-    setTimeout(() => { if (currentResults.length === 0 && textarea.value.trim()) generateAll(); }, 200);
-
-    // 标签页切换
-    const tabs = document.querySelectorAll('.tab-btn');
-    const panels = {
-        'tab-2fa': document.getElementById('tab-2fa'),
-        'tab-email': document.getElementById('tab-email'),
-        'tab-2fa-links': document.getElementById('tab-2fa-links'),
-        'tab-fb': document.getElementById('tab-fb'),
-        'tab-ip': document.getElementById('tab-ip')
-    };
-    tabs.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const target = btn.getAttribute('data-tab');
-            if (!target || !panels[target]) return;
-            tabs.forEach(b=>b.classList.remove('active'));
-            btn.classList.add('active');
-            Object.values(panels).forEach(p=>p.classList.remove('active-panel'));
-            panels[target].classList.add('active-panel');
+        const container = document.getElementById('groupsContainer');
+        if (!container) return;
+        groupSortableInstance = new Sortable(container, {
+            handle: '.group-drag-handle',    // 专用分组拖拽手柄
+            animation: 250,
+            ghostClass: 'dragging-ghost',
+            onEnd: () => {
+                // 根据当前 DOM 顺序重新排序 groups 数组
+                const groupCards = document.querySelectorAll('.group-card');
+                const newOrder = [];
+                groupCards.forEach(card => {
+                    const gid = card.getAttribute('data-group-id');
+                    const found = groups.find(g => g.id === gid);
+                    if (found) newOrder.push(found);
+                });
+                if (newOrder.length === groups.length) {
+                    groups = newOrder;
+                }
+                // 重新渲染以保持折叠状态与顺序一致
+                renderAllGroups();
+            }
         });
-    });
+    }
+
+    // 核心渲染函数：构建所有分组及卡片 (增加了分组拖拽手柄)
+    function renderAllGroups() {
+        const container = document.getElementById('groupsContainer');
+        if (!container) return;
+        container.innerHTML = '';
+        if (!groups.length) {
+            const emptyMsg = document.createElement('div');
+            emptyMsg.className = 'empty-placeholder';
+            emptyMsg.style.padding = '2rem';
+            emptyMsg.style.textAlign = 'center';
+            emptyMsg.innerText = '📭 暂无分组，点击「新建分组」开始整理～';
+            container.appendChild(emptyMsg);
+            updateGroupSelect();
+            return;
+        }
+        groups.forEach(group => {
+            const groupCard = document.createElement('div');
+            groupCard.className = 'group-card';
+            groupCard.setAttribute('data-group-id', group.id);
+            
+            // 头部区域
+            const header = document.createElement('div');
+            header.className = 'group-header';
+            const leftArea = document.createElement('div');
+            leftArea.className = 'group-title-area';
+            
+            // 分组拖拽手柄 (新增)
+            const dragHandle = document.createElement('div');
+            dragHandle.className = 'group-drag-handle';
+            dragHandle.innerText = '⋮⋮';
+            dragHandle.title = '拖拽调整分组顺序';
+            
+            // 折叠图标
+            const icon = document.createElement('span');
+            icon.className = 'collapse-icon';
+            const isCollapsed = collapsedGroupIds.has(group.id);
+            icon.innerText = isCollapsed ? '▶' : '▼';
+            icon.style.cursor = 'pointer';
+            icon.onclick = (e) => {
+                e.stopPropagation();
+                toggleCollapse(group.id);
+            };
+            
+            // 分组名称 (双击编辑)
+            const nameSpan = document.createElement('span');
+            nameSpan.className = 'group-name';
+            nameSpan.innerText = group.name;
+            nameSpan.ondblclick = () => {
+                let newName = prompt('请输入新的分组名称', group.name);
+                if (newName && newName.trim() !== '') {
+                    group.name = newName.trim();
+                    renderAllGroups();
+                }
+            };
+            nameSpan.onclick = (e) => e.stopPropagation();
+            
+            const cntSpan = document.createElement('span');
+            cntSpan.className = 'badge-group-count';
+            cntSpan.innerText = group.items.length + '个站点';
+            
+            leftArea.appendChild(dragHandle);
+            leftArea.appendChild(icon);
+            leftArea.appendChild(nameSpan);
+            leftArea.appendChild(cntSpan);
+            
+            // 删除分组按钮
+            const delBtn = document.createElement('button');
+            delBtn.innerText = '删除分组';
+            delBtn.className = 'btn-outline';
+            delBtn.style.background = '#fee2e2';
+            delBtn.style.color = '#b91c1c';
+            delBtn.onclick = (e) => {
+                e.stopPropagation();
+                if (groups.length === 1) {
+                    alert("至少保留一个分组，请先新建其他分组再删除。");
+                    return;
+                }
+                if (confirm(`确定要删除分组「${group.name}」吗？组内所有书签将移动到第一个分组。`)) {
+                    let targetGroup = groups.find(g => g.id !== group.id);
+                    if (targetGroup) {
+                        targetGroup.items.push(...group.items);
+                    }
+                    groups = groups.filter(g => g.id !== group.id);
+                    collapsedGroupIds.delete(group.id);
+                    renderAllGroups();
+                }
+            };
+            header.appendChild(leftArea);
+            header.appendChild(delBtn);
+            
+            // 书签列表容器
+            const itemsDiv = document.createElement('div');
+            itemsDiv.className = 'group-items';
+            if (isCollapsed) itemsDiv.classList.add('collapsed');
+            if (group.items.length === 0) {
+                const emptyHint = document.createElement('div');
+                emptyHint.className = 'empty-group-placeholder';
+                emptyHint.innerText = '✨ 暂无书签，拖拽卡片到这里或点击上方添加';
+                itemsDiv.appendChild(emptyHint);
+            } else {
+                group.items.forEach(link => {
+                    itemsDiv.appendChild(createCardElement(link, group.id));
+                });
+            }
+            groupCard.appendChild(header);
+            groupCard.appendChild(itemsDiv);
+            container.appendChild(groupCard);
+        });
+        updateGroupSelect();
+        // 先初始化书签拖拽，再初始化分组拖拽
+        initBookmarkSortable();
+        initGroupSortable();
+    }
+
+    // 添加新书签
+    function addBookmark() {
+        let name = document.getElementById('siteNameInput').value.trim();
+        let url = document.getElementById('siteUrlInput').value.trim();
+        let gid = document.getElementById('groupSelect').value;
+        if (!name || !url) {
+            alert('请填写网站名称和网址');
+            return;
+        }
+        if (!url.startsWith('http')) url = 'https://' + url;
+        const targetGroup = groups.find(g => g.id === gid);
+        if (!targetGroup) {
+            alert('请选择一个有效的分组');
+            return;
+        }
+        targetGroup.items.push({
+            id: generateId(),
+            name: name,
+            url: url
+        });
+        document.getElementById('siteNameInput').value = '';
+        document.getElementById('siteUrlInput').value = '';
+        renderAllGroups();
+    }
+
+    // 新建分组
+    function addGroup() {
+        let groupName = prompt('请输入分组名称', '新分组');
+        if (!groupName) groupName = '新分组';
+        groupName = groupName.trim();
+        if (groupName === '') groupName = '未命名分组';
+        groups.push({
+            id: generateId(),
+            name: groupName,
+            items: []
+        });
+        renderAllGroups();
+    }
+
+    // 保存当前状态到独立 HTML 文件 (保留分组拖拽功能)
+    function saveToFile() {
+        const serializedGroups = JSON.stringify(groups, null, 2);
+        const currentHtml = document.documentElement.outerHTML;
+        // 替换 INITIAL_GROUPS 定义，同时确保新生成的文件也包含完整的分组拖拽功能
+        const newHtml = currentHtml.replace(/const INITIAL_GROUPS = .*?;/s, 'const INITIAL_GROUPS = ' + serializedGroups + ';');
+        const blob = new Blob([newHtml], { type: 'text/html' });
+        const a = document.createElement('a');
+        const url = URL.createObjectURL(blob);
+        a.href = url;
+        a.download = '韩国业务链接导航页.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }
+
+    // 绑定全局事件
+    document.getElementById('addBookmarkBtn').onclick = addBookmark;
+    document.getElementById('addGroupBtn').onclick = addGroup;
+    document.getElementById('saveShareBtn').onclick = saveToFile;
+
+    // 启动渲染
+    renderAllGroups();
 </script>
-</body>
-</html>
+
+</body></html>
